@@ -1,0 +1,9 @@
+# renames folders/files prefixed with "dot-" to "."
+--dotfiles
+
+# set target to $HOME
+--target=~
+
+# create real symlinks instead of directory symlinks
+--no-folding
+
