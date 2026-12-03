@@ -1,0 +1,21 @@
+# ~/.config/ghostty/config
+
+# Font
+font-family = "AnnotationM Nerd Font Mono"
+font-size = 12
+
+config-file = ?theme.ghostty
+
+adjust-cell-height = 20%
+
+# Background
+background-opacity = 0.88
+
+# Padding
+window-padding-x = 10
+window-padding-y = 5
+
+cursor-style-blink = false
+mouse-hide-while-typing = true
+confirm-close-surface = false
+
