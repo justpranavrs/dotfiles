@@ -1,6 +1,6 @@
 # Github Secrets
-/gh/.config/gh/hosts.yml
+/gh/dot-config/gh/hosts.yml
 
 # Zsh Plugins
-/zsh/.config/zsh/plugins/
+/zsh/dot-config/zsh/plugins/
 

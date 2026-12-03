@@ -1,0 +1,6 @@
+# --dotfiles feature (from 2.4.1)
+--dotfiles
+
+# set target to $HOME
+--target=~
+
