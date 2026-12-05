@@ -10,7 +10,7 @@ SAVEHIST=100000
 
 setopt SHARE_HISTORY # adds after every command
 setopt HIST_IGNORE_DUPS # ignore immediate duplicates
-setopt HIST_IGNORE_SPACE # ignore prefix or suffix spaces
+setopt HIST_IGNORE_SPACE # ignore prefix spaces
 setopt HIST_EXPIRE_DUPS_FIRST # expire duplicates first
 setopt HIST_FIND_NO_DUPS # hides duplicating on searching history
 
@@ -31,7 +31,7 @@ compinit -d "$cache_dir/zcompdump"
 unset cache_dir
 
 zstyle ':completion:*' menu select
-zstyle ':completion:*' matcher-list 'm:{a-z}={A-za-z}' # case insensitive completion
+zstyle ':completion:*' matcher-list 'm:{a-z}={A-Za-z}' # case insensitive completion
 
 # Zoxide
 if command -v zoxide >/dev/null 2>&1; then
@@ -51,10 +51,6 @@ else
   print -P -u2 "%F{red}fzf is not installed%f"
 fi
 
-# Custom fzf keybinds
-bindkey '^R' fzf-file-widget
-bindkey '^T' fzf-history-widget
-
 # Aliases
 source "$ZDOTDIR/aliases.zsh"
 
@@ -69,4 +65,8 @@ if command -v starship >/dev/null 2>&1; then
 else
   print -P -u2 "%F{red}starship is not installed%f"
 fi
+
+# Custom keybinds
+bindkey "^[[A" history-substring-search-up
+bindkey "^[[B" history-substring-search-down
 

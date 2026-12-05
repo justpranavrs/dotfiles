@@ -8,7 +8,7 @@ mkdir -p "$ZPLUGINDIR"
 # Check if git is installed
 if ! command -v git >/dev/null 2>&1; then
   print -u2 "git is not installed. install git to enable plugins"
-  exit 1
+  return 1
 fi
 
 # Install a new plugin
