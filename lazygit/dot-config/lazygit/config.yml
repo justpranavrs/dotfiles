@@ -3,6 +3,7 @@
 disableStartupPopups: true
 quitOnTopLevelReturn: true # hitting "Esc" exits
 promptToReturnFromSubprocess: false
+notARepository: skip
 
 # GUI
 gui:
@@ -23,10 +24,21 @@ gui:
     - [commits, stash, reflog]
 
   theme:
+    activeBorderColor:
+      - "#ffca72"
+      - bold
+    inactiveBorderColor:
+      - "#5f5b53"
+    selectedLineBgColor:
+      - "#30281d"
+    inactiveViewSelectedLineBgColor:
+      - "#1a1812"
+
     # Branch colors
     branchColorPatterns:
       "^(feat, feature)/": "green"
       "^fix/": "yellow"
+      "^dependabot/": "blue"
       "main": "red"
 
 # Git

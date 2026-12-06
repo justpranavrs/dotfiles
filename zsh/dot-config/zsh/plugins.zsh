@@ -2,7 +2,7 @@
 
 # Plugins
 
-ZPLUGINDIR="${ZDOTDIR:-$HOME/.config/zsh}/plugins"
+ZPLUGINDIR="${XDG_CACHE_HOME:-$HOME/.cache}/zsh/plugins"
 mkdir -p "$ZPLUGINDIR"
 
 # Check if git is installed

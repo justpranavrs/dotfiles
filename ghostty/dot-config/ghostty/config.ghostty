@@ -4,7 +4,7 @@
 font-family = "AnnotationM Nerd Font Mono"
 font-size = 12
 
-config-file = ?theme.ghostty
+theme = "Last Broadcast"
 
 adjust-cell-height = 20%
 

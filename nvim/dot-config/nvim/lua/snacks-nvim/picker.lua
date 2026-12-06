@@ -6,9 +6,11 @@ map("n", "<Leader>p", function()
 	Snacks.picker.smart()
 end, { desc = "Find files" })
 map("n", "<Leader>/", function()
-	Snacks.picker.grep()
+	if vim.bo.filetype ~= "snacks_picker_list" then
+		Snacks.picker.grep()
+	end
 end, { desc = "Find text" })
-map("n", "<Leader>fb", function()
+map("n", "<Leader>ff", function()
 	Snacks.picker.buffers()
 end, { desc = "Current buffers" })
 
@@ -16,8 +18,10 @@ local function set_picker_hl()
 	vim.api.nvim_set_hl(0, "SnacksPickerDir", { link = "Normal" })
 end
 
+local group = vim.api.nvim_create_augroup("snacks_picker", { clear = true })
+
 set_picker_hl()
-vim.api.nvim_create_autocmd("ColorScheme", { callback = set_picker_hl })
+vim.api.nvim_create_autocmd("ColorScheme", { group = group, callback = set_picker_hl })
 
 -- @type snacks.Config
 return {
@@ -26,9 +30,25 @@ return {
 		cwd_bonus = true,
 
 		sources = {
-			smart = { layout = { preset = "sidebar" } },
-			grep = { layout = { preset = "sidebar" } },
-			buffers = { filter = { cwd = true }, layout = { preset = "vscode" } },
+			keymaps = {
+				layout = { layout = { width = 0.8 }, preset = "vscode" },
+			},
+			explorer = {
+				exclude = { ".git", "node_modules", "dist" },
+				hidden = true,
+			},
+			smart = {
+				layout = { layout = { width = 0.35 }, preset = "sidebar" },
+			},
+			grep = {
+				exclude = { ".git", "node_modules", "dist" },
+				layout = { preset = "ivy_split" },
+			},
+			buffers = {
+				filter = { cwd = true },
+				layout = { layout = { width = 0.35 }, preset = "sidebar" },
+			},
+			gh_pr = { layout = { preset = "sidebar" } },
 		},
 
 		win = {

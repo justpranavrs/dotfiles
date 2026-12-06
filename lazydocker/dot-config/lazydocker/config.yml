@@ -1,0 +1,16 @@
+# ~/.config/lazydocker/config.yml
+
+# GUI
+gui:
+  theme:
+    activeBorderColor:
+      - "#ffca72"
+      - bold
+    inactiveBorderColor:
+      - "#5f5b53"
+    selectedLineBgColor:
+      - "#30281d"
+
+  sidePanelWidth: 0.3
+  showBottomLine: false
+  expandFocusedSidePanel: true

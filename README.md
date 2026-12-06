@@ -24,7 +24,6 @@ Linux dotfiles managed with GNU Stow (Requires 2.4.1+).
 - lazydocker
 - firefox
 - yazi
-- fuzzel
 - stow
 
 - zsh
@@ -35,7 +34,6 @@ Linux dotfiles managed with GNU Stow (Requires 2.4.1+).
 - ripgrep
 - fzf
 - fd
-- btop
 - moor
 
 - ghostty
@@ -55,14 +53,17 @@ Linux dotfiles managed with GNU Stow (Requires 2.4.1+).
 - python3
 - ruff
 
+- clippy
 - rust-analyzer
 - rustfmt
+
 - dockerfmt
 
 - typescript
 - nodejs
 - pnpm
 - prettierd
+- eslint_d
 
 - nixfmt
 - taplo

@@ -1,9 +1,5 @@
 -- ~/.config/nvim/lua/format.lua
 
-vim.pack.add({
-	{ src = "https://github.com/stevearc/conform.nvim" },
-})
-
 -- Setup formatters
 require("conform").setup({
 	formatters_by_ft = {

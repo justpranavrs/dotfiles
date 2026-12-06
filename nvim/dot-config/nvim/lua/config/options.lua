@@ -25,5 +25,4 @@ vim.opt.complete:append("o") -- adds omnifunc to auto completion
 vim.opt.pumblend = 15
 
 -- Folding
-vim.opt.foldlevel = 99
 vim.opt.foldlevelstart = 99

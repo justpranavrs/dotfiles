@@ -1,9 +1,6 @@
 -- ~/.config/nvim/lua/git.lua
 
-vim.pack.add({
-	{ src = "https://github.com/lewis6991/gitsigns.nvim" },
-})
-
+-- Setup Gitsigns
 require("gitsigns").setup({
 	-- Signs
 	signs = {
