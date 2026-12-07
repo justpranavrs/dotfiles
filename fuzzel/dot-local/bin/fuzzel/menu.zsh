@@ -17,6 +17,6 @@ selected="$(printf '%s\n' $MENU | fuzzel --dmenu --lines="$count")"
 
 # Actions for each value
 case "$selected" in
-Session) exec ~/.local/bin/fuzzel/system.sh ;;
+Session) exec ~/.local/bin/fuzzel/session.zsh ;;
 About) exec ghostty -e fastfetch ;;
 esac
