@@ -1,4 +1,4 @@
--- ~/.config/nvim/lua/snacks-nvim/terminal.lua
+-- ~/.config/nvim/lua/plugins/snacks-nvim/terminal.lua
 
 vim.keymap.set({ "n", "t" }, "<C-/>", function()
 	Snacks.terminal.toggle()
@@ -6,5 +6,5 @@ end, { desc = "Toggle Terminal" })
 
 -- @type snacks.Config
 return {
-	win = { style = "terminal" },
+	terminal = { win = { style = "terminal" } },
 }

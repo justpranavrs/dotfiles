@@ -1,0 +1,6 @@
+# ~/.config/ghostty/keybinds.ghostty
+
+keybind = alt+t=new_tab
+keybind = alt+n=next_tab
+keybind = alt+p=previous_tab
+keybind = alt+w=close_tab

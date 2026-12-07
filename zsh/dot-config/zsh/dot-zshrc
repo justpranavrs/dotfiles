@@ -1,8 +1,10 @@
+#!/usr/bin/env zsh
+
 # ~/.config/zsh/.zshrc
 
 # History
 local state_dir="$XDG_STATE_HOME/zsh"
-[[ -d "$state_dir" ]] || mkdir -p "$state_dir" 
+[[ -d "$state_dir" ]] || mkdir -p "$state_dir"
 
 HISTFILE="$XDG_STATE_HOME/zsh/history"
 HISTSIZE=100000
@@ -57,6 +59,9 @@ source "$ZDOTDIR/aliases.zsh"
 # Plugins
 source "$ZDOTDIR/plugins.zsh"
 
+# Fuzzel menus
+source "$ZDOTDIR/fuzzel.zsh"
+
 # Prompt
 if command -v starship >/dev/null 2>&1; then
   if ! eval "$(starship init zsh)"; then
@@ -67,6 +72,5 @@ else
 fi
 
 # Custom keybinds
-bindkey "^[[A" history-substring-search-up
-bindkey "^[[B" history-substring-search-down
-
+bindkey "^[OA" history-substring-search-up
+bindkey "^[OB" history-substring-search-down

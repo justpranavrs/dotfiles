@@ -1,4 +1,4 @@
--- ~/.config/nvim/lua/snacks-nvim/git.lua
+-- ~/.config/nvim/lua/plugins/snacks-nvim/git.lua
 
 -- Open file explorer
 vim.keymap.set("n", "<Leader>gg", function()

@@ -1,4 +1,4 @@
--- ~/.config/nvim/lua/treesitter.lua
+-- ~/.config/nvim/lua/plugins/treesitter.lua
 
 local group = vim.api.nvim_create_augroup("treesitter_setup", { clear = true })
 

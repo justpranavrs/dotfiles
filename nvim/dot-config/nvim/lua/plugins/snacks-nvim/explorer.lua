@@ -1,4 +1,4 @@
--- ~/.config/nvim/lua/snacks-nvim/explorer.lua
+-- ~/.config/nvim/lua/plugins/snacks-nvim/explorer.lua
 
 -- Open file explorer
 vim.keymap.set("n", "<Leader>e", function()

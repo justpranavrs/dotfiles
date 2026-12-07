@@ -1,3 +1,5 @@
+#!/usr/bin/env zsh
+
 # ~/.zshenv
 
 # XDG base directories
@@ -11,6 +13,9 @@ export ZDOTDIR="${ZDOTDIR:-$XDG_CONFIG_HOME/zsh}"
 export EDITOR="nvim"
 export VISUAL="$EDITOR"
 
+# Terminal
+export TERMINAL="ghostty"
+
 # Pager
 if command -v moor >/dev/null 2>&1; then
   export PAGER="moor"
@@ -22,12 +27,19 @@ export MANPAGER="$PAGER"
 # GPG
 export GPG_TTY=$TTY
 
-# Personal Binaries
-typeset -U path
-path=("$HOME/.local/bin" $path)
-
 # Prompt Config
 export STARSHIP_CONFIG="$ZDOTDIR/starship.toml"
 
+# Fuzzel
+export FUZZEL_BIN_PATH="$HOME/.local/bin/fuzzel"
+
+# Go
+export GOPATH="$XDG_DATA_HOME/go"
+export GOMODCACHE="$XDG_CACHE_HOME/go/mod"
+
 # NPM
 export NPM_CONFIG_CACHE="$XDG_CACHE_HOME/npm"
+
+# Personal Binaries
+typeset -U path
+path=("$GOPATH/bin" "$HOME/.local/bin" $path)

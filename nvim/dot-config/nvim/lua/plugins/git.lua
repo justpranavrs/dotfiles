@@ -1,4 +1,4 @@
--- ~/.config/nvim/lua/git.lua
+-- ~/.config/nvim/lua/plugins/git.lua
 
 -- Setup Gitsigns
 require("gitsigns").setup({
@@ -34,14 +34,6 @@ require("gitsigns").setup({
 		follow_files = true,
 	},
 
-	-- Statusline formatter
-	status_formatter = function(status)
-		if status.head and status.head ~= "" then
-			return status.head
-		end
-		return ""
-	end,
-
 	-- Keybinds only when gitsigns is enabled
 	on_attach = function(bufnr)
 		local gs = require("gitsigns")
@@ -65,6 +57,23 @@ require("gitsigns").setup({
 				gs.diffthis()
 			end
 		end, { desc = "Toggle git diff" })
+
+		-- Navigation
+		map("n", "]c", function()
+			if vim.wo.diff then
+				vim.cmd.normal({ "]c", bang = true })
+			else
+				gs.nav_hunk("next")
+			end
+		end)
+
+		map("n", "[c", function()
+			if vim.wo.diff then
+				vim.cmd.normal({ "[c", bang = true })
+			else
+				gs.nav_hunk("prev")
+			end
+		end)
 
 		-- Hunks
 		-- Normal mode

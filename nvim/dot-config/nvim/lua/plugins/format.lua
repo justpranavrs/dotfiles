@@ -1,4 +1,4 @@
--- ~/.config/nvim/lua/format.lua
+-- ~/.config/nvim/lua/plugins/format.lua
 
 -- Setup formatters
 require("conform").setup({

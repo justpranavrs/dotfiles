@@ -1,8 +1,8 @@
--- ~/.config/nvim/lua/lsp.lua
+-- ~/.config/nvim/lua/plugins/lsp.lua
 
 -- Enable LSPs
 -- https://github.com/neovim/nvim-lspconfig
-vim.lsp.enable({ "gopls", "lua_ls", "rust_analyzer", "tsc" })
+vim.lsp.enable({ "gopls", "lua_ls", "rust_analyzer", "tsc", "pyright" })
 
 local group = vim.api.nvim_create_augroup("lsp", { clear = true })
 

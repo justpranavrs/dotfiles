@@ -1,3 +1,5 @@
+#!/usr/bin/env zsh
+
 # ~/.config/zsh/plugins.zsh
 
 # Plugins

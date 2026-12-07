@@ -1,4 +1,4 @@
--- ~/.config/nvim/lua/lint.lua
+-- ~/.config/nvim/lua/plugins/lint.lua
 
 local group = vim.api.nvim_create_augroup("nvim_lint", { clear = true })
 local lint = require("lint")
@@ -13,8 +13,8 @@ vim.api.nvim_create_autocmd({ "FileType", "BufWritePost" }, {
 	end,
 })
 
--- After leaving insert mode.
-vim.api.nvim_create_autocmd("InsertLeave", {
+-- After changing text in the buffer.
+vim.api.nvim_create_autocmd({ "TextChanged", "InsertLeave" }, {
 	group = group,
 	callback = function()
 		if vim.bo.modifiable then

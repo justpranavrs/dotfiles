@@ -1,4 +1,4 @@
--- ~/.config/nvim/lua/snacks-nvim/gh.lua
+-- ~/.config/nvim/lua/plugins/snacks-nvim/gh.lua
 
 local gh_events = {
 	{
@@ -24,7 +24,7 @@ local gh_events = {
 		action = function()
 			Snacks.gitbrowse({
 				open = function(url)
-					vim.action.setreg("+", url)
+					vim.fn.setreg("+", url)
 					Snacks.notify("Copied URL to clipboard")
 				end,
 				notify = false,

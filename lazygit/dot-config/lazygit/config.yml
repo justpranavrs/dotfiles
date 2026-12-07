@@ -36,7 +36,7 @@ gui:
 
     # Branch colors
     branchColorPatterns:
-      "^(feat, feature)/": "green"
+      "^(feat|feature)/": "green"
       "^fix/": "yellow"
       "^dependabot/": "blue"
       "main": "red"

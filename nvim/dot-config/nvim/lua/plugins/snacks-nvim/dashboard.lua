@@ -1,4 +1,4 @@
--- ~/.config/nvim/lua/snacks-nvim/dashboard.lua
+-- ~/.config/nvim/lua/plugins/snacks-nvim/dashboard.lua
 
 -- Initialize global variables.
 local git_init = Snacks.git.get_root() ~= nil
@@ -8,11 +8,35 @@ local has_gh = vim.fn.executable("gh") == 1
 return {
 	dashboard = {
 		width = 100,
-		keys = {
-			{ icon = " ", key = "f", desc = "Find File", action = ":lua Snacks.dashboard.pick('files')" },
-			{ icon = " ", key = "n", desc = "New File", action = ":ene | startinsert" },
-			{ icon = " ", key = "s", desc = "Restore Session", section = "session" },
-			{ icon = " ", key = "q", desc = "Quit", action = ":qa" },
+		preset = {
+			keys = {
+				{
+					icon = " ",
+					key = "f",
+					desc = "Find file",
+					action = function()
+						Snacks.picker.files({ layout = { layout = { width = 0.85 }, preset = "default" } })
+					end,
+				},
+				{ icon = " ", key = "n", desc = "New file", action = ":ene | startinsert" },
+				{
+					{
+						icon = " ",
+						key = "r",
+						desc = "Restore last session",
+						action = function()
+							require("persistence").load()
+						end,
+					},
+					icon = "🖫 ",
+					key = "s",
+					desc = "Select a session",
+					action = function()
+						require("persistence").select()
+					end,
+				},
+				{ icon = " ", key = "q", desc = "Quit", action = ":qa" },
+			},
 		},
 		sections = {
 			{ section = "header" },
@@ -33,7 +57,7 @@ return {
 						desc = "Open PRs",
 						key = "p",
 						action = function()
-							Snacks.picker.gh_pr()
+							Snacks.picker.gh_pr({ layout = { preset = "default" } })
 						end,
 						enabled = git_init and has_gh,
 					},
@@ -43,7 +67,7 @@ return {
 						desc = "Open Issues",
 						padding = 1,
 						action = function()
-							Snacks.picker.gh_issue()
+							Snacks.picker.gh_issue({ layout = { preset = "default" } })
 						end,
 						enabled = git_init and has_gh,
 					},

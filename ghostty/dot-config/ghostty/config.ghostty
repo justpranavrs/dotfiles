@@ -4,14 +4,13 @@
 font-family = "AnnotationM Nerd Font Mono"
 font-size = 12
 
-theme = "Last Broadcast"
-
 adjust-cell-height = 20%
 
 # Background
 background-opacity = 0.88
 
-# Padding
+# Window 
+window-show-tab-bar = never
 window-padding-x = 10
 window-padding-y = 5
 
@@ -19,3 +18,8 @@ cursor-style-blink = false
 mouse-hide-while-typing = true
 confirm-close-surface = false
 
+# theme
+config-file = ?theme.ghostty
+
+# Load keybinds
+config-file = ?keybinds.ghostty

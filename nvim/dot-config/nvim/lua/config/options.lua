@@ -26,3 +26,6 @@ vim.opt.pumblend = 15
 
 -- Folding
 vim.opt.foldlevelstart = 99
+
+-- Scroll
+vim.opt.scrolloff = 10
