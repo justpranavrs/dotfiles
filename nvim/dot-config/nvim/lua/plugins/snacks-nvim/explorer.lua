@@ -5,7 +5,7 @@ vim.keymap.set("n", "<Leader>e", function()
 	Snacks.explorer()
 end, { desc = "Open file explorer", silent = true })
 
--- @type snacks.Config
+--- @type snacks.Config
 return {
 	explorer = {
 		replace_netrw = true,

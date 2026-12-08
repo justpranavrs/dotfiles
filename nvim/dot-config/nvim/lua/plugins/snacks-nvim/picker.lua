@@ -16,7 +16,7 @@ map("n", "<Leader>fb", function()
 	Snacks.picker.buffers()
 end, { desc = "Current buffers" })
 
--- @type snacks.Config
+--- @type snacks.Config
 return {
 	picker = {
 		frequency = true,

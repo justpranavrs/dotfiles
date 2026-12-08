@@ -1,4 +1,4 @@
--- ~/.config/nvim/lua/plugins/clipboard.lua
+-- ~/.config/nvim/lua/plugins/snacks-nvim/clipboard.lua
 
 vim.keymap.set("n", "<Leader>ch", function()
 	Snacks.picker.cliphist()

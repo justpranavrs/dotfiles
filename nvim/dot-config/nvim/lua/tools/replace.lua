@@ -14,7 +14,7 @@ local replace_with_quickfix = function()
 		end -- omit the cancelled input
 
 		local qflist = vim.fn.getqflist() -- get the quickfix list
-		for i = #qflist, 1, -1 do -- iterate in reverse so that earlier edits dont shift cols or rows.
+		for i = #qflist, 1, -1 do -- iterate in reverse so that earlier edits don't shift cols or rows.
 			local item = qflist[i]
 			-- check if the quickfix item is valid
 			if

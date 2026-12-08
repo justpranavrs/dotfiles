@@ -1,6 +1,6 @@
 -- ~/.config/nvim/lua/plugins/snacks-nvim/notifier.lua
 
--- @type snacks.Config
+--- @type snacks.Config
 return {
 	notifier = {},
 }

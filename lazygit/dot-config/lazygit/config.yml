@@ -14,7 +14,7 @@ gui:
   expandFocusedSidePanel: true
   expandedSidePanelWeight: 8
 
-  showRootItemInFileTree: false # dont show "/"
+  showRootItemInFileTree: false # don't show "/"
   showFileTree: false # switch to plain view
 
   statusPanelView: "allBranchesLog"

@@ -4,27 +4,42 @@ Linux dotfiles managed with GNU Stow (Requires 2.4.1+).
 
 ## Tools
 
+These are the main tools whose configurations is tracked in this repository.
+
 - bat
+- fastfetch
+- fuzzel
 - gh (Github-Cli)
 - git
 - ghostty
+- lazydocker
 - lazygit
 - neovim
 - yazi
 - zsh
 
-## Prerequisites
+## Installation
+
+After all the [dependencies](#dependencies) have been installed. Run `Stow` for the tools to be configured
+
+```bash
+stow bat fastfetch fuzzel gh git ghostty lazydocker lazygit nvim yazi zsh
+```
+
+## Dependencies
+
+### VCS
 
 - git
 - github-cli
 - lazygit
 
-- gcc
-- glib
+### Docker
+
 - lazydocker
-- firefox
-- yazi
-- stow
+- dockerfmt
+
+### Shell
 
 - zsh
 - zoxide
@@ -36,34 +51,68 @@ Linux dotfiles managed with GNU Stow (Requires 2.4.1+).
 - fd
 - moor
 
+### Terminal
+
 - ghostty
+
+### Editor
 
 - vim
 - neovim
 - tree-sitter
+
+### Clipboard
+
+- wl-clipboard
+- cliphist
+
+### Utilities
+
+- gcc
+- glib
+- firefox
+- yazi
+- stow
+- fuzzel
+- fastfetch
+
+### Languages
+
+#### Go
 
 - go
 - gotools
 - golangci-lint
 - gopls
 
+#### Lua
+
 - lua-language-server
 - stylua
 
+#### Python
+
 - python3
 - ruff
+- pyright
 
+#### Rust
+
+- cargo
 - clippy
+- rustc
 - rust-analyzer
 - rustfmt
 
-- dockerfmt
+#### Typescript and Javascript
 
 - typescript
 - nodejs
 - pnpm
 - prettierd
 - eslint_d
+
+#### Other languages
 
 - nixfmt
 - taplo

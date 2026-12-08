@@ -8,7 +8,7 @@ vim.pack.add({
 	{ src = "https://github.com/mfussenegger/nvim-lint" }, -- linter
 	{ src = "https://github.com/neovim/nvim-lspconfig" }, -- lsp
 	{ src = "https://github.com/nvim-treesitter/nvim-treesitter" }, -- treesitter
-	{ src = "https://github.com/folke/persistence.nvim" }, -- persitent sessions
+	{ src = "https://github.com/folke/persistence.nvim" }, -- persistent sessions
 	{ src = "https://github.com/folke/snacks.nvim" }, -- snacks
 })
 

@@ -1,11 +1,10 @@
--- ~/.config/nvim/lua/plugins/snacks-nvim/git.lua
+-- ~/.config/nvim/lua/plugins/snacks-nvim/lazygit.lua
 
--- Open file explorer
 vim.keymap.set("n", "<Leader>gg", function()
 	Snacks.lazygit()
 end, { desc = "Launch lazygit", silent = true })
 
--- @type snacks.Config
+--- @type snacks.Config
 return {
 	lazygit = {
 		configure = false,

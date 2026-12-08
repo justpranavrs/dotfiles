@@ -47,7 +47,7 @@ vim.keymap.set({ "n", "v" }, "<Leader>hh", function()
 	end)
 end, { desc = "Github quick actions" })
 
--- @type snacks.Config
+--- @type snacks.Config
 return {
 	gitbrowse = { notify = true },
 }

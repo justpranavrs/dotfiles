@@ -1,10 +1,10 @@
 -- ~/.config/nvim/lua/plugins/snacks-nvim/dashboard.lua
 
--- Initialize global variables.
+-- Initialize variables.
 local git_init = Snacks.git.get_root() ~= nil
 local has_gh = vim.fn.executable("gh") == 1
 
--- @type snacks.Config
+--- @type snacks.Config
 return {
 	dashboard = {
 		width = 100,
@@ -20,14 +20,14 @@ return {
 				},
 				{ icon = " ", key = "n", desc = "New file", action = ":ene | startinsert" },
 				{
-					{
-						icon = " ",
-						key = "r",
-						desc = "Restore last session",
-						action = function()
-							require("persistence").load()
-						end,
-					},
+					icon = " ",
+					key = "r",
+					desc = "Restore last session",
+					action = function()
+						require("persistence").load()
+					end,
+				},
+				{
 					icon = "🖫 ",
 					key = "s",
 					desc = "Select a session",

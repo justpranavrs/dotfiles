@@ -81,7 +81,7 @@ require("gitsigns").setup({
 		map("n", "<Leader>gr", gs.reset_hunk, { desc = "Reset hunk" })
 		map("n", "<Leader>gp", gs.preview_hunk_inline, { desc = "Preview hunk" })
 
-		-- Virtual mode
+		-- Visual mode
 		map("v", "<Leader>gs", function()
 			gs.stage_hunk({ vim.fn.line("."), vim.fn.line("v") })
 		end, { desc = "Stage hunk" })

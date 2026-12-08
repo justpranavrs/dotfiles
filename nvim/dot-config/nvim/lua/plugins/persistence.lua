@@ -22,7 +22,7 @@ local function open_modified_buffer(buf)
 end
 
 -- Checks all buffers and cleanly notifies instead of returning error.
--- It returns true if there is an open buffer.
+-- It returns true if there is an modified buffer.
 local function check_modified_buffers()
 	for _, buf in ipairs(vim.api.nvim_list_bufs()) do
 		if open_modified_buffer(buf) then
@@ -49,20 +49,23 @@ end, { desc = "Restart the editor" })
 map("n", "<Leader>qo", function()
 	local current_buf = vim.api.nvim_get_current_buf()
 	local has_opened = false -- if a modified buffer was open
+	local count = 0 -- count of the number of buffers removed.
 
 	for _, buf in ipairs(vim.api.nvim_list_bufs()) do
 		if buf ~= current_buf and vim.bo[buf].buflisted then
-			if vim.bo.modified and not has_opened then
+			if vim.bo[buf].modified and not has_opened then
 				open_modified_buffer(buf)
 				has_opened = true
 			elseif not vim.bo[buf].modified then
 				vim.api.nvim_buf_delete(buf, {})
+				count = count + 1
 			end
 		end
 	end
+	Snacks.notify.info(string.format("Cleaned up the session. Removed %d buffer(s).", count))
 end, { desc = "Cleanup session" })
 
--- Load the last session on this directory.
+-- Opens a Selection screen to select from the list of available sessions.
 map("n", "<leader>qs", function()
 	if not check_modified_buffers() then
 		persistence.select()
