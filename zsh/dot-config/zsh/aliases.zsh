@@ -4,6 +4,12 @@
 
 # Aliases
 
+# ssh
+if command -v ssh >/dev/null 2>&1; then
+  alias ssh="kitten ssh"
+  alias sshl="TERM=xterm-256color ssh"
+fi
+
 # nvim
 if command -v nvim >/dev/null 2>&1; then
   alias nv="nvim"
@@ -48,7 +54,7 @@ if command -v eza >/dev/null 2>&1; then
   alias ll="eza -lh --icons --git"
   alias la="eza -lah --icons --git"
   alias lt="eza --tree --icons=auto --level=5"
-  
+
   compdef eza=ls
 fi
 
@@ -56,4 +62,3 @@ fi
 if command -v bat >/dev/null 2>&1; then
   alias cat="bat"
 fi
-

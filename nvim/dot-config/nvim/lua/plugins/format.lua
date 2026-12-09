@@ -24,9 +24,7 @@ require("conform").setup({
 		toml = { "taplo" },
 		yaml = { "prettierd", "prettier", stop_after_first = true },
 
-		conf = { "trim_whitespace", "trim_newlines" },
-		dosini = { "trim_whitespace", "trim_newlines" },
-		gitignore = { "trim_whitespace", "trim_newlines" },
+		["_"] = { "trim_whitespace", "trim_newlines" },
 	},
 	format_on_save = {
 		lsp_format = "fallback",

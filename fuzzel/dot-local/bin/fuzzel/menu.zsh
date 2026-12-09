@@ -5,11 +5,15 @@
 set -eu
 
 # Menu
-MENU="Session
+MENU="Apps
+Audio
+Search
+Session
+System
 About"
 
 # Get the selected value and launch fuzzel
-count=$(printf '%s' "$MENU" | wc -l)
+count=$(( $(printf '%s' "$MENU" | wc -l) + 1 ))
 selected="$(printf '%s\n' $MENU | fuzzel --dmenu --lines="$count")"
 
 # If nothing was selected, exit.
@@ -17,6 +21,10 @@ selected="$(printf '%s\n' $MENU | fuzzel --dmenu --lines="$count")"
 
 # Actions for each value
 case "$selected" in
-Session) exec ~/.local/bin/fuzzel/session.zsh ;;
-About) exec ghostty -e fastfetch ;;
+Apps) exec fuzzel ;;
+Audio) exec $TERMINAL --class floatterm wiremix ;;
+Search) exec $FUZZEL_BIN_PATH/search.zsh ;;
+Session) exec $FUZZEL_BIN_PATH/session.zsh ;;
+System) exec $TERMINAL --class floatterm btop ;;
+About) exec $TERMINAL --class floatterm sh -c 'fastfetch; read -rsn1' ;;
 esac

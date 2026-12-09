@@ -1,0 +1,19 @@
+// ~/.config/niri/config.kdl
+
+include "animations.kdl"
+include "inputs.kdl"
+include "keybinds.kdl"
+include "layout.kdl"
+include "outputs.kdl"
+include "windows.kdl"
+
+// Skips the initial display of the "hotkey-menu" at startup of niri.
+hotkey-overlay {
+    skip-at-startup
+}
+
+// The path where screenshots are saved.
+screenshot-path "~/images/screenshots/%Y-%m-%d %H-%M-%S.png"
+
+// Startup Script
+spawn-sh-at-startup "~/.local/bin/niri/startup.zsh"

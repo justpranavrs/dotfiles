@@ -4,8 +4,6 @@
 return {
 	input = {
 		win = {
-			relative = "win",
-			row = 1,
 			bo = { autocomplete = false },
 			keys = {
 				["<Esc>"] = { "close", mode = { "n", "i" } },

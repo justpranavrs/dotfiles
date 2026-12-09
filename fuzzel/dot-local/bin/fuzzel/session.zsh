@@ -11,7 +11,7 @@ Shutdown
 Restart"
 
 # Get the selected value and launch fuzzel
-count=$(printf '%s' "$MENU" | wc -l)
+count=$(( $(printf '%s' "$MENU" | wc -l) + 1 ))
 selected="$(printf '%s\n' $MENU | fuzzel --dmenu --lines="$count" --prompt="@session=")"
 
 # If nothing was selected, exit.

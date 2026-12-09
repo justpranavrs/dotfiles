@@ -12,9 +12,12 @@ These are the main tools whose configurations is tracked in this repository.
 - gh (Github-Cli)
 - git
 - ghostty
+- kitty
 - lazydocker
 - lazygit
+- niri
 - neovim
+- xkb
 - yazi
 - zsh
 
@@ -23,10 +26,27 @@ These are the main tools whose configurations is tracked in this repository.
 After all the [dependencies](#dependencies) have been installed. Run `Stow` for the tools to be configured
 
 ```bash
-stow bat fastfetch fuzzel gh git ghostty lazydocker lazygit nvim yazi zsh
+stow bat fastfetch fuzzel gh git kitty lazydocker lazygit niri nvim xkb yazi zsh
 ```
 
 ## Dependencies
+
+### Window Manager
+
+- niri
+
+### Terminal
+
+Either one of the below is required as a terminal emulator:
+
+- ghostty
+- kitty
+
+### Editor
+
+- vim
+- neovim
+- tree-sitter
 
 ### VCS
 
@@ -50,16 +70,6 @@ stow bat fastfetch fuzzel gh git ghostty lazydocker lazygit nvim yazi zsh
 - fzf
 - fd
 - moor
-
-### Terminal
-
-- ghostty
-
-### Editor
-
-- vim
-- neovim
-- tree-sitter
 
 ### Clipboard
 

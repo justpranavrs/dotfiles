@@ -9,7 +9,7 @@ adjust-cell-height = 20%
 # Background
 background-opacity = 0.88
 
-# Window 
+# Window
 window-show-tab-bar = never
 window-padding-x = 10
 window-padding-y = 5

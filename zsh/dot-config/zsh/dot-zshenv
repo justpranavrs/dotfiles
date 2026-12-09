@@ -14,7 +14,8 @@ export EDITOR="nvim"
 export VISUAL="$EDITOR"
 
 # Terminal
-export TERMINAL="ghostty"
+export KITTY_CONFIG_DIRECTORY="$XDG_CONFIG_HOME/kitty"
+export TERMINAL="kitty"
 
 # Pager
 if command -v moor >/dev/null 2>&1; then
