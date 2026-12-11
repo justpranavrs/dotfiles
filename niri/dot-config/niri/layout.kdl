@@ -4,7 +4,13 @@
 // They define how windows are positioned and sized.
 layout {
     // Gaps around windows in logical pixels.
-    gaps 8
+    gaps 3
+
+    struts { // shrink area occupied by windows
+      left 3
+      right 3
+      bottom 3
+    }
 
     // It centers the focused column when the previously focused column cannot completely
     // fit in the current view.

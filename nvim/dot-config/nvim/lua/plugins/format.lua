@@ -7,6 +7,7 @@ require("conform").setup({
 		lua = { "stylua", lsp_format = "fallback" },
 		python = { "ruff_format" },
 		rust = { "rustfmt", lsp_format = "fallback" },
+		qml = { "qmlformat", lsp_format = "fallback" },
 
 		css = { "prettierd", "prettier", stop_after_first = true },
 		html = { "prettierd", "prettier", stop_after_first = true },
