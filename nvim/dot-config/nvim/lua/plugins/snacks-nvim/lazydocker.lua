@@ -1,6 +1,6 @@
 -- ~/.config/nvim/lua/plugins/snacks-nvim/lazydocker.lua
 
-vim.keymap.set("n", "<leader>dd", function()
+vim.keymap.set("n", "<Leader>dd", function()
 	local root = vim.fs.root(0, {
 		"compose.yaml",
 		"compose.yml",

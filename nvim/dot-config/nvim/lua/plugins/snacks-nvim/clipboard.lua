@@ -2,4 +2,4 @@
 
 vim.keymap.set("n", "<Leader>ch", function()
 	Snacks.picker.cliphist()
-end)
+end, { desc = "Open clipboard history" })

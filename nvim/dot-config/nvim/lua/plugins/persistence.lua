@@ -33,7 +33,7 @@ local function check_modified_buffers()
 end
 
 -- Keybinds
-map("n", "<leader>qq", function()
+map("n", "<Leader>qq", function()
 	if not check_modified_buffers() then
 		vim.cmd("qa")
 	end
@@ -66,7 +66,7 @@ map("n", "<Leader>qo", function()
 end, { desc = "Cleanup session" })
 
 -- Opens a Selection screen to select from the list of available sessions.
-map("n", "<leader>qs", function()
+map("n", "<Leader>qs", function()
 	if not check_modified_buffers() then
 		persistence.select()
 	end

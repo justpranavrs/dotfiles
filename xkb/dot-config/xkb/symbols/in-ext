@@ -2,11 +2,11 @@
 
 default partial alphanumeric_keys
 xkb_symbols "basic" {
-  name[Group1] = "English(India) Extended";
-
   // English(India) automatically maps the Right Alt key to be AltGr, the third level switch.
   // It also enables the default keymap "AltGr+4" to be the "₹" symbol.
   include "in(eng)"
+
+  name[Group1] = "English(India) Extended";
 
   // Navigation: (h, j, k, l)
   key <AC06> {

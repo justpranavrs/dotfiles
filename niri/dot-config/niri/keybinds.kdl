@@ -5,8 +5,8 @@
 // "Mod" is a special modifier equal to Super when running on a TTY, and to Alt
 // when running as a winit window.
 binds {
-    // List the keybinds.
-    Mod+Shift+Slash { show-hotkey-overlay; }
+    Mod+Shift+Slash { show-hotkey-overlay; } // list the keybinds.
+    Mod+Q repeat=false { close-window; } // close the focused window.
 
     // Terminal
     Mod+Return hotkey-overlay-title="Open a Terminal" { spawn "kitty"; }
@@ -25,6 +25,9 @@ binds {
     // Workspace Navigation. Niri uses dynamic workspaces, so referring to a workspace index greater
     // than the current biggest workspace index, will move it to the bottommost empty workspace, instead
     // of the referred index.
+
+    // Open/close the Overview: a zoomed-out view of workspaces and windows.
+    Mod+O repeat=false { toggle-overview; }
 
     // Focus the workspace.
     Mod+1 { focus-workspace 1; }
@@ -66,12 +69,9 @@ binds {
     XF86MonBrightnessUp allow-when-locked=true { spawn "brightnessctl" "--class=backlight" "set" "+10%"; }
     XF86MonBrightnessDown allow-when-locked=true { spawn "brightnessctl" "--class=backlight" "set" "10%-"; }
 
-    // Open/close the Overview: a zoomed-out view of workspaces and windows.
-    // You can also move the mouse into the top-left hot corner,
-    // or do a four-finger swipe up on a touchpad.
-    Mod+O repeat=false { toggle-overview; }
-
-    Mod+Q repeat=false { close-window; }
+    // Powers off the monitors. To turn them back on, do any input like
+    // moving the mouse or pressing any other key.
+    Mod+Shift+P { power-off-monitors; }
 
     Mod+Left  { focus-column-left; }
     Mod+Down  { focus-window-down; }
@@ -280,8 +280,4 @@ binds {
     // The quit action will show a confirmation dialog to avoid accidental exits.
     Mod+Shift+E { quit; }
     Ctrl+Alt+Delete { quit; }
-
-    // Powers off the monitors. To turn them back on, do any input like
-    // moving the mouse or pressing any other key.
-    Mod+Shift+P { power-off-monitors; }
 }

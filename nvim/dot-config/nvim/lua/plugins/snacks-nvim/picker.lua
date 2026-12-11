@@ -26,10 +26,15 @@ return {
 			keymaps = {
 				layout = { layout = { width = 0.8 }, preset = "vscode" },
 			},
+
+			-- file explorer
 			explorer = {
+				ignored = true,
 				exclude = { ".git", "node_modules", "dist" },
 				hidden = true,
 			},
+
+			-- file, text finders
 			smart = {
 				title = "Find Files",
 				filter = { cwd = true },
@@ -45,11 +50,26 @@ return {
 				filter = { cwd = true },
 				layout = { layout = { width = 0.35 }, preset = "sidebar" },
 			},
+
+			-- gh
 			gh_pr = { layout = { preset = "sidebar" } },
 			gh_issue = { layout = { preset = "sidebar" } },
+
+			-- clipboard
 			cliphist = {
 				title = "Clipboard",
 				layout = { layout = { width = 0.8 } },
+			},
+
+			-- lsp
+			lsp_references = {
+				layout = { layout = { width = 0.35 }, preset = "sidebar" },
+			},
+			lsp_symbols = {
+				layout = { preset = "ivy_split" },
+			},
+			lsp_workspace_symbols = {
+				layout = { preset = "ivy_split" },
 			},
 		},
 

@@ -41,6 +41,7 @@ if command -v docker >/dev/null 2>&1; then
   alias dstp="docker stop"
   alias drm="docker rm"
   alias drmf="docker rm -f"
+  alias dxcit="docker exec -it"
 
   # docker compose
   alias dcm="docker compose"

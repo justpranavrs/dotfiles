@@ -15,11 +15,14 @@ require("snacks").setup(
 	)
 )
 
--- Setup clipboard using Snacks.picker()
+-- Setup clipboard using Snacks.picker().
 require("plugins.snacks-nvim.clipboard")
 
 -- Setup lazydocker using Snacks.terminal().
 require("plugins.snacks-nvim.lazydocker")
+
+-- Setup keybinds for lsp using Snack.picker().
+require("plugins.snacks-nvim.lsp")
 
 -- Keybinds
 vim.keymap.set("n", "<Leader>fk", function()
