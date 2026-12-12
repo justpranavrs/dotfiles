@@ -1,7 +1,7 @@
 // ~/.config/quickshell/shell.qml
 
 import Quickshell
-import "widgets"
+import qs.widgets
 
 Scope {
   Clock {}
