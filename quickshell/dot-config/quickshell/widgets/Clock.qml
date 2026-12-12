@@ -3,65 +3,42 @@
 import Quickshell
 import Quickshell.Wayland
 import QtQuick
+import qs.components
 
 Scope { // The root Qt object of the clock widget.
   id: root
 
-  readonly property string time: Qt.formatDateTime(clock.date, "hh:mm") // computed as clock.date updates
   readonly property string namespace: "widget:clock" // namespace for wayland compositors to recognize
-  readonly property color background: "black" // background color of the widget
-  readonly property color foreground: "white" // color of the text for the widget
+  readonly property color backgroundColor: "black" // background color of the widget
+  readonly property color foregroundColor: "white" // color of the text for the widget
   readonly property string fontFamily: "AnnotationM Nerd Font Mono" // font for the text
+  readonly property string time: Qt.formatDateTime(clock.date, "hh:mm") // computed as clock.date updates
 
   Variants { // dynamic instances are created as "model" updates
     model: Quickshell.screens // all the available display outputs
 
-    PanelWindow { // A window attached to screen edges by anchors.
-      id: widget
-
+    Capsule { // A window attached to screen edges by anchors.
       required property var modelData // screens from the list will be injected into "modelData"
       screen: modelData // set it to the output
 
-      // window dimensions according to "base"
-      implicitWidth: base.width
-      implicitHeight: base.height
-
       anchors.top: true // anchored to the top
       margins.top: 2 // offset from the top of the window.
-      color: "transparent" // color set to transparent so the Rectangle takes care of the color.
+      backgroundColor: root.backgroundColor
 
       // Wayland specific configurations
       WlrLayershell.namespace: root.namespace
 
-      // Rectangle is wrapped around Text to get rounded pill shaped look.
-      Rectangle {
-        id: base
+      // text displayed from clock
+      Text {
+        anchors.centerIn: parent // center with respect to Capsule
+        text: root.time // get text from clock
 
-        readonly property real baseWidth: clockText.implicitWidth + 36
-        readonly property real baseHeight: clockText.implicitHeight + 12
-
-        // decide the dimensions of the object with its child.
-        implicitWidth: baseWidth
-        implicitHeight: baseHeight
-
-        anchors.centerIn: parent // center it with respect to PanelWindow.
-        radius: baseHeight / 2 // pill shaped look
-        color: root.background
-
-        // text displayed from clock
-        Text {
-          id: clockText
-
-          anchors.centerIn: parent // center with respect to Rectangle
-          text: root.time // get text from clock
-
-          // styling and fonts
-          color: root.foreground
-          font {
-            family: root.fontFamily
-            pixelSize: 14
-            bold: true
-          }
+        // styling and fonts
+        color: root.foregroundColor
+        font {
+          family: root.fontFamily
+          pixelSize: 14
+          bold: true
         }
       }
     }

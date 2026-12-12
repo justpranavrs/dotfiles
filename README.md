@@ -26,8 +26,10 @@ These are the main tools whose configurations is tracked in this repository.
 After all the [dependencies](#dependencies) have been installed. Run `Stow` for the tools to be configured
 
 ```bash
-stow bat fastfetch fuzzel gh git kitty lazydocker lazygit niri nvim xkb yazi zsh
+stow bat fastfetch fuzzel gh git kitty lazydocker lazygit niri nvim quickshell xkb yazi zsh
 ```
+
+Usage of either `ghostty` or `kitty` according to the choice of terminal.
 
 ## Dependencies
 
@@ -113,6 +115,12 @@ Either one of the below is required as a terminal emulator:
 - rustc
 - rust-analyzer
 - rustfmt
+
+### QML
+
+- quickshell
+- qt6.qtdeclarative
+- qt6.qtlanguageserver
 
 #### Typescript and Javascript
 
