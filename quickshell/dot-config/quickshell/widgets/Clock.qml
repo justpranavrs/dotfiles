@@ -3,7 +3,9 @@
 import Quickshell
 import Quickshell.Wayland
 import QtQuick
+
 import qs.components
+import qs.config
 
 Scope { // The root Qt object of the clock widget.
   id: root
@@ -11,8 +13,13 @@ Scope { // The root Qt object of the clock widget.
   readonly property string namespace: "widget:clock" // namespace for wayland compositors to recognize
   readonly property color backgroundColor: "black" // background color of the widget
   readonly property color foregroundColor: "white" // color of the text for the widget
-  readonly property string fontFamily: "AnnotationM Nerd Font Mono" // font for the text
   readonly property string time: Qt.formatDateTime(clock.date, "hh:mm") // computed as clock.date updates
+
+  // SystemClock reads directly from the system clock with precision in minutes.
+  SystemClock {
+    id: clock
+    precision: SystemClock.Minutes
+  }
 
   Variants { // dynamic instances are created as "model" updates
     model: Quickshell.screens // all the available display outputs
@@ -25,28 +32,26 @@ Scope { // The root Qt object of the clock widget.
       margins.top: 2 // offset from the top of the window.
       backgroundColor: root.backgroundColor
 
+      implicitWidth: clockText.width + 36
+      implicitHeight: clockText.height + 12
+
       // Wayland specific configurations
       WlrLayershell.namespace: root.namespace
 
       // text displayed from clock
       Text {
+        id: clockText
         anchors.centerIn: parent // center with respect to Capsule
         text: root.time // get text from clock
 
         // styling and fonts
         color: root.foregroundColor
         font {
-          family: root.fontFamily
-          pixelSize: 14
+          family: Theme.fontFamily
+          pixelSize: Theme.fontSize
           bold: true
         }
       }
     }
-  }
-
-  // SystemClock reads directly from the system clock with precision in minutes.
-  SystemClock {
-    id: clock
-    precision: SystemClock.Minutes
   }
 }

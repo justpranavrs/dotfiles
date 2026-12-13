@@ -54,6 +54,8 @@ binds {
     // allow-when-locked=true, works even when the display is locked.
 
     // Pipewire and Wireplumber audio keys to mute both the speaker and mic and change the volume.
+    // Sink is the output, which is the speakers and Source is the input, which is the microphone.
+    // Limit for the output in Sink is set to 1.0 (100%) Gain.
     XF86AudioMute        allow-when-locked=true { spawn-sh "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"; }
     XF86AudioLowerVolume allow-when-locked=true { spawn-sh "wpctl set-volume @DEFAULT_AUDIO_SINK@ 0.1-"; }
     XF86AudioRaiseVolume allow-when-locked=true { spawn-sh "wpctl set-volume @DEFAULT_AUDIO_SINK@ 0.1+ -l 1.0"; }
