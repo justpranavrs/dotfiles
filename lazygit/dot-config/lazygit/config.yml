@@ -63,6 +63,8 @@ customCommands:
             value: "feature"
           - name: "fix"
             value: "fix"
+          - name: "docs"
+            value: "docs"
       - type: "input"
         title: "What is the new branch name?"
         key: "BranchName"
