@@ -9,6 +9,7 @@ vim.pack.add({
 	{ src = "https://github.com/neovim/nvim-lspconfig" }, -- lsp
 	{ src = "https://github.com/nvim-treesitter/nvim-treesitter" }, -- treesitter
 	{ src = "https://github.com/folke/persistence.nvim" }, -- persistent sessions
+	{ src = "https://github.com/MeanderingProgrammer/render-markdown.nvim" }, -- markdown preview
 	{ src = "https://github.com/folke/snacks.nvim" }, -- snacks
 })
 
@@ -16,6 +17,7 @@ require("plugins.format")
 require("plugins.git")
 require("plugins.lint")
 require("plugins.lsp")
+require("plugins.markdown")
 require("plugins.persistence")
 require("plugins.snacks-nvim")
 require("plugins.treesitter")

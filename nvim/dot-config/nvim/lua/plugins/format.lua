@@ -19,7 +19,7 @@ require("conform").setup({
 		dockerfile = { "dockerfmt" },
 		json = { "prettierd", "prettier", stop_after_first = true },
 		jsonc = { "prettierd", "prettier", stop_after_first = true },
-		markdown = { "prettierd", "prettier", stop_after_first = true },
+		markdown = { "prettierd", "prettier", "markdownlint-cli2", stop_after_first = true },
 		nix = { "nixfmt" },
 		sh = { "shfmt" },
 		toml = { "taplo" },
