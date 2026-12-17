@@ -62,6 +62,9 @@ source "$ZDOTDIR/plugins.zsh"
 # Fuzzel menus
 source "$ZDOTDIR/fuzzel.zsh"
 
+# Hidden Aliases
+[[ -f $ZDOTDIR/secrets.zsh ]] && source "$ZDOTDIR/secrets.zsh"
+
 # Prompt
 if command -v starship >/dev/null 2>&1; then
   if ! eval "$(starship init zsh)"; then
