@@ -6,11 +6,11 @@ set -eu
 
 # Menu
 MENU="Apps
-Audio
-Bluetooth
+Media
 Search
 Session
 System
+WiFi
 About"
 
 # Get the selected value and launch fuzzel
@@ -23,10 +23,10 @@ selected="$(printf '%s\n' $MENU | fuzzel --dmenu --lines="$count")"
 # Actions for each value
 case "$selected" in
 Apps) exec fuzzel ;;
-Audio) exec $TERMINAL --class floatterm wiremix ;;
-Bluetooth) exec $TERMINAL --class floatterm bluetui ;;
+Media) exec $FUZZEL_BIN_PATH/media.zsh ;;
 Search) exec $FUZZEL_BIN_PATH/search.zsh ;;
 Session) exec $FUZZEL_BIN_PATH/session.zsh ;;
 System) exec $TERMINAL --class floatterm btop ;;
+WiFi) exec $TERMINAL --class floatterm nmtui ;;
 About) exec $TERMINAL --class floatterm sh -c 'fastfetch; read -rsn1' ;;
 esac

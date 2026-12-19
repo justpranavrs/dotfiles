@@ -3,6 +3,7 @@
 --- @type snacks.Config
 return {
 	input = {
+		enabled = true,
 		win = {
 			bo = { autocomplete = false },
 			keys = {

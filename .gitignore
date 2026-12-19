@@ -4,3 +4,6 @@
 # Zsh Plugins
 /zsh/dot-config/zsh/plugins/
 /zsh/dot-config/zsh/secrets.zsh
+
+# Systemd environment variables
+/systemd/dot-config/environment.d/*.conf

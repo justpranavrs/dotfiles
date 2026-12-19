@@ -1,0 +1,9 @@
+// ~/.config/opencode/opencode.json
+
+{
+  "$schema": "https://opencode.ai/config.json",
+  "permission": {
+    "websearch": "allow",
+    "webfetch": "allow"
+  }
+}
